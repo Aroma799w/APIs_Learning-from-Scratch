@@ -1,1 +1,21 @@
 .env
+
+# VS Code local settings
+.vscode/settings.json
+
+# API credentials
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+.ipynb_checkpoints/
+
+# Research data - keep locally only
+*.csv
+*.xlsx
+*.xls
+*.pkl
+*.pickle
+*.parquet
