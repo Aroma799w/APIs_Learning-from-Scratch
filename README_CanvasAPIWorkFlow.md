@@ -236,81 +236,84 @@ GET /api/v1/courses/3308/assignments/23999/submissions/6470?include[]=submission
 
 #### 2.3 其他技巧
 
-##### 先找对应的资源，再找关联字段
+##### (1) 先找对应的资源，再找关联字段
 
-    先根据需求找到对应资源的返回数据，再阅读API文档根据请求参数include[]加载/细化关联数据。例如：
+先根据需求找到对应资源的返回数据，再阅读API文档根据请求参数include[]加载/细化关联数据。例如：
 
-    ![alt text](assets/images/README_CanvasAPIWorkFlow/image-6.png)
+![alt text](assets/images/README_CanvasAPIWorkFlow/image-6.png)
 
-##### 找到资源后，要看是否有对应的http方法
+##### (2) 找到资源后，要看是否有对应的http方法
 
-    同一个资源对应不同的操作，比如GET、POST、PUT、DELETE等。当API链接中有/comments/:id 时，**不要立即认定它支持 GET**。要继续看该路径下面**实际列出了哪些 HTTP 方法**，方法如果对不上则也说明这个API链接不能实现需求。
+同一个资源对应不同的操作，比如GET、POST、PUT、DELETE等。当API链接中有/comments/:id 时，**不要立即认定它支持 GET**。要继续看该路径下面**实际列出了哪些 HTTP 方法**，方法如果对不上则也说明这个API链接不能实现需求。
 
-##### 不需要读完所有API文档，先确定需求最相关的正确资源对象
+##### (3) 不需要读完所有API文档，先确定需求最相关的正确资源对象
 
 Last updated: 2026-10-20
 
-##### 及时保存关键的过程性DataFrame，避免Kernel 重启后重复调用 API
+##### (4) 及时保存关键的过程性DataFrame，避免Kernel 重启后重复调用 API
 
-    （问了ChatGPT）VS code + Jupiter Notebook （JN）在运行时，JN文件的生命周期与Python Kernel（内核）的生命周期是独立的。保存JN内容 ≠ 保存Python的运行状态。切换Python Kernel、Restart Kernel、VS code重新加载可能会导致变量和数据丢失，进而需要`All Start`重新运行。以后如果间断运行 JN，可以增加`Kernel`身份检查：
-
-    ```Python
-    import os
-    import sys
-
-    print("Python环境：", sys.executable)
-    print("Kernel进程ID：", os.getpid())
-    ```
-    或者直接通过 `print`检查关键变量是否存在。当 JN 代码块较少时，可以 `Run All`。但是代码块较多时，数据获取就涉及到每次都重新调用API。此时，建议及时保存关键的过程性DataFrame，方便数据获取和程序运行的整体过程。后期如果涉及到数据分析，更要**将数据获取和分析的JN**彻底分开，以最低成本恢复研究过程和数据处理过程的可复现性。
-
-##### 导出最终 CSV 和 Excel 数据，保存至本地 data/ 目录 
-
-    `.csv`文件适用于数据分析，而`.xlsx`文件则适用于人工检验或者编辑数据。本次结合AI的建议，直接导出 2 种格式的文件供后续分析数据。
-
-##### Git 代码前执行 Clear All Outputs → Save
-
-    这次在Git过程中，我差点“晾成大错”——把含有`API token`密钥输出的JN文件直接`Push`到了公开的`Github Repository`。这种做法是非常不安全的，会暴露自己的密钥、泄露平台的睡觉。原本我是为了验证`API token`密钥的读取是否成功，结果忘记`Clear output`，导致直接Git Push到了公开网络环境。
-
-    当时我想着，是不是把这份JN的历史记录删除就好了。但ChatGPT建议我直接更换密钥，已经暴露的密钥没有必要删除和隐藏，因为极有可能已经暴露出去了。于是，我在Canvas平台又重新生成了自己的专属密钥。
-
-    后续反思是，检查密钥是否读取成功的方式有很多，可以不再`print`完整密钥的方式，而采取下面的方式：
-
-    ```Python
-    print("Token loaded:", bool(CANVAS_TOKEN))
-    ```
-##### 确认 `.gitignore` 和研究数据文件未被 Git 追踪
+VS code + Jupiter Notebook （JN）在运行时，JN文件的生命周期与Python Kernel（内核）的生命周期是独立的。保存JN内容 ≠ 保存Python的运行状态。切换Python Kernel、Restart Kernel、VS code重新加载可能会导致变量和数据丢失，进而需要`All Start`重新运行。以后如果间断运行 JN，可以增加`Kernel`身份检查: 
     
-    由于本次涉及的数据获取和内容与我所在学校的课程、师生有密切关系，虽然我是以研究者的身份获取和分析这些数据，但这些数据肯定只能用于研究、不能公开在网络上。
+```Python
+import os
+import sys
+print("Python环境：", sys.executable)
+print("Kernel进程ID：", os.getpid())
+``` 
 
-    那么，无论是我使用的`Canvas API Token`，还是我获取数据**过程中的数据输出、保存的数据文件都不能被`Git Push`到非官方云端**（JN属于一个开放的repository；但即便不开放，也不能轻易将这些数据Push到**非官方**云服务器中）。
+或者直接通过 `print`检查关键变量是否存在。当 JN 代码块较少时，可以 `Run All`。但是代码块较多时，数据获取就涉及到每次都重新调用API。此时，建议及时保存关键的过程性DataFrame，方便数据获取和程序运行的整体过程。后期如果涉及到数据分析，更要**将数据获取和分析的JN**彻底分开，以最低成本恢复研究过程和数据处理过程的可复现性。 
+    
+##### (5) 导出最终 CSV 和 Excel 数据，保存至本地 data/ 目录 
 
-    因此，`.gitignore`中必须定义好不被`Git`、必须保留在本地的数据和文件。在AI的建议下，我进一步扩展了`.gitignore`中的内容：
+`.csv`文件适用于数据分析，而`.xlsx`文件则适用于人工检验或者编辑数据。本次结合AI的建议，直接导出 2 种格式的文件供后续分析数据。
 
-    ```
-    # VS Code local settings
-    .vscode/settings.json
+##### (6) Git 代码前执行 Clear All Outputs → Save
 
-    # API credentials
-    .env
-    .env.*
-    !.env.example
+这次在Git过程中，我差点“晾成大错”——把含有`API token`密钥输出的JN文件直接`Push`到了公开的`Github Repository`。这种做法是非常不安全的，会暴露自己的密钥、泄露平台的睡觉。原本我是为了验证`API token`密钥的读取是否成功，结果忘记`Clear output`，导致直接Git Push到了公开网络环境。
 
-    # Python cache
-    __pycache__/
-    .ipynb_checkpoints/
+当时我想着，是不是把这份JN的历史记录删除就好了。但ChatGPT建议我直接更换密钥，已经暴露的密钥没有必要删除和隐藏，因为极有可能已经暴露出去了。于是，我在Canvas平台又重新生成了自己的专属密钥。
 
-    # Research data - keep locally only
-    *.csv
-    *.xlsx
-    *.xls
-    *.pkl
-    *.pickle
-    *.parquet
-    ```
+后续反思是，检查密钥是否读取成功的方式有很多，可以不再`print`完整密钥的方式，而采取下面的方式：
 
-反思到这里，终于将研究涉及到的两门课程（**不同任务设计、数据类型和ID等**）的数据完全获取到了，初步建立了一套可服用的 `Canvas API` + `Grades CSV`（从Canvas直接下载）混合数据获取的预处理工作流。
+```Python
+print("Token loaded:", bool(CANVAS_TOKEN))
+```
 
-希望未来的自己可以利用这套工作流，更高效地通过`Canvas API`和代码获取和预处理课程数据，加速科研流程。既然数据获取已经搞定，接下来就是隔离开的数据分析过程了。
+##### (7) 确认 `.gitignore` 和研究数据文件未被 Git 追踪
+    
+由于本次涉及的数据获取和内容与我所在学校的课程、师生有密切关系，虽然我是以研究者的身份获取和分析这些数据，但这些数据肯定只能用于研究、不能公开在网络上。
+
+那么，无论是我使用的`Canvas API Token`，还是我获取数据**过程中的数据输出、保存的数据文件都不能被`Git Push`到非官方云端**（JN属于一个开放的repository；但即便不开放，也不能轻易将这些数据Push到**非官方**云服务器中）。
+
+因此，`.gitignore`中必须定义好不被`Git`、必须保留在本地的数据和文件。在AI的建议下，我进一步扩展了`.gitignore`中的内容：
+
+```
+# VS Code local settings
+.vscode/settings.json
+
+# API credentials
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+.ipynb_checkpoints/
+
+# Research data - keep locally only
+*.csv
+*.xlsx
+*.xls
+*.pkl
+*.pickle
+*.parquet
+```
+
+反思到这里，终于断断续续将研究涉及到的两门课程（**不同任务设计、数据类型和ID等**）的数据完全获取到了！初步建立了这套可复用的 `Canvas API` + `Grades CSV`（从Canvas直接下载）混合数据获取的预处理工作流。
+
+希望未来的自己可以利用这套工作流，更高效地通过`Canvas API`和代码获取和预处理课程数据，加速科研流程。既然数据获取已经搞定，接下来就是隔离开的数据分析过程了。 
+
+超级开心😄虽然断断续续，但好歹东西做出来了。呜呜呜，还不是因为过程中杂七杂八的各种事情🥹
 
 Last updated: 2026-12-29
 
