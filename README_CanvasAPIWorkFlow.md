@@ -269,7 +269,7 @@ print("Kernel进程ID：", os.getpid())
 
 ##### (6) Git 代码前执行 Clear All Outputs → Save
 
-这次在Git过程中，我差点“晾成大错”——把含有`API token`密钥输出的JN文件直接`Push`到了公开的`Github Repository`。这种做法是非常不安全的，会暴露自己的密钥、泄露平台的睡觉。原本我是为了验证`API token`密钥的读取是否成功，结果忘记`Clear output`，导致直接Git Push到了公开网络环境。
+这次在`Git`过程中，我差点“晾成大错”——把含有`API token`密钥输出的JN文件直接`Push`到了公开的`Github Repository`。这种做法是非常不安全的，会暴露自己的密钥、泄露平台的数据。原本我是为了验证`API token`密钥的读取是否成功，结果忘记`Clear output`，导致直接`Git Push`到了公开网络环境。
 
 当时我想着，是不是把这份JN的历史记录删除就好了。但ChatGPT建议我直接更换密钥，已经暴露的密钥没有必要删除和隐藏，因为极有可能已经暴露出去了。于是，我在Canvas平台又重新生成了自己的专属密钥。
 
@@ -283,7 +283,7 @@ print("Token loaded:", bool(CANVAS_TOKEN))
     
 由于本次涉及的数据获取和内容与我所在学校的课程、师生有密切关系，虽然我是以研究者的身份获取和分析这些数据，但这些数据肯定只能用于研究、不能公开在网络上。
 
-那么，无论是我使用的`Canvas API Token`，还是我获取数据**过程中的数据输出、保存的数据文件都不能被`Git Push`到非官方云端**（JN属于一个开放的repository；但即便不开放，也不能轻易将这些数据Push到**非官方**云服务器中）。
+那么，无论是我使用的`Canvas API Token`，还是我获取数据**过程中的数据输出、保存的数据文件都不能被`Git Push`到非官方云端**（JN属于一个开放的repository；但即便不开放，也不能轻易将这些数据`Push`到**非官方**云服务器中）。
 
 因此，`.gitignore`中必须定义好不被`Git`、必须保留在本地的数据和文件。在AI的建议下，我进一步扩展了`.gitignore`中的内容：
 
